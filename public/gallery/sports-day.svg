@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="800" y2="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0284c7"/>
+      <stop offset="100%" stop-color="#22d3ee"/>
+    </linearGradient>
+    <linearGradient id="track" x1="0" y1="270" x2="800" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ea580c"/>
+      <stop offset="100%" stop-color="#f97316"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#sky)"/>
+  <circle cx="680" cy="88" r="46" fill="#fde047" opacity="0.9"/>
+  <rect y="230" width="800" height="60" fill="#10b981"/>
+  <rect y="285" width="800" height="165" fill="url(#track)"/>
+  <line x1="0" y1="325" x2="800" y2="325" stroke="#ffffff" stroke-width="3" stroke-opacity="0.7"/>
+  <line x1="0" y1="365" x2="800" y2="365" stroke="#ffffff" stroke-width="3" stroke-opacity="0.7"/>
+  <line x1="590" y1="285" x2="590" y2="450" stroke="#ffffff" stroke-width="6" stroke-dasharray="12 10"/>
+  <circle cx="280" cy="245" r="20" fill="#fef3c7"/>
+  <path d="M250 320 L282 268 L314 318" stroke="#1d4ed8" stroke-width="18" stroke-linecap="round"/>
+  <circle cx="465" cy="238" r="22" fill="#fef3c7"/>
+  <path d="M430 315 L468 262 L508 310" stroke="#ec4899" stroke-width="20" stroke-linecap="round"/>
+  <rect x="615" y="185" width="76" height="58" rx="12" fill="#7c3aed"/>
+  <text x="653" y="222" text-anchor="middle" fill="#fde047" font-family="sans-serif" font-size="22" font-weight="700">#1</text>
+  <text x="400" y="422" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="22" font-weight="700">ANNUAL SPORTS MEET · RELAY FINALS</text>
+</svg>

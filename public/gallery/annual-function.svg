@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <defs>
+    <linearGradient id="bg1" x1="0" y1="0" x2="800" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#312e81"/>
+      <stop offset="50%" stop-color="#7e22ce"/>
+      <stop offset="100%" stop-color="#ec4899"/>
+    </linearGradient>
+    <radialGradient id="spot" cx="50%" cy="35%" r="55%">
+      <stop offset="0%" stop-color="#fde047" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#fde047" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg1)"/>
+  <circle cx="400" cy="170" r="240" fill="url(#spot)"/>
+  <path d="M0 370 Q400 320 800 370 L800 450 L0 450 Z" fill="#1e1b4b"/>
+  <path d="M0 0 Q100 180 0 360 Z" fill="#9d174d" opacity="0.85"/>
+  <path d="M800 0 Q700 180 800 360 Z" fill="#9d174d" opacity="0.85"/>
+  <circle cx="290" cy="250" r="22" fill="#fde68a"/>
+  <path d="M262 340 Q290 278 318 340 Z" fill="#38bdf8"/>
+  <circle cx="400" cy="235" r="26" fill="#fde68a"/>
+  <path d="M366 340 Q400 268 434 340 Z" fill="#f59e0b"/>
+  <circle cx="510" cy="250" r="22" fill="#fde68a"/>
+  <path d="M482 340 Q510 278 538 340 Z" fill="#34d399"/>
+  <circle cx="160" cy="95" r="5" fill="#fef08a"/>
+  <circle cx="640" cy="110" r="6" fill="#fef08a"/>
+  <circle cx="400" cy="60" r="7" fill="#fef08a"/>
+  <text x="400" y="410" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="22" font-weight="700">VIDYA UTSAV · ANNUAL CULTURAL NIGHT</text>
+</svg>

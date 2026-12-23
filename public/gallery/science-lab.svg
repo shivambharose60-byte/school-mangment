@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <defs>
+    <linearGradient id="labBg" x1="0" y1="0" x2="800" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0f766e"/>
+      <stop offset="55%" stop-color="#0ea5e9"/>
+      <stop offset="100%" stop-color="#6366f1"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#labBg)"/>
+  <circle cx="150" cy="100" r="80" fill="#ffffff" fill-opacity="0.1"/>
+  <circle cx="670" cy="110" r="95" fill="#ffffff" fill-opacity="0.08"/>
+  <rect x="130" y="135" width="540" height="210" rx="24" fill="#ffffff" fill-opacity="0.16" stroke="#ffffff" stroke-opacity="0.3"/>
+  <circle cx="290" cy="235" r="46" fill="#2dd4bf" fill-opacity="0.9"/>
+  <path d="M270 235 L286 250 L315 218" stroke="#0f172a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="380" y="185" width="230" height="22" rx="11" fill="#ffffff" fill-opacity="0.85"/>
+  <rect x="380" y="225" width="180" height="16" rx="8" fill="#bae6fd" fill-opacity="0.85"/>
+  <rect x="380" y="257" width="140" height="16" rx="8" fill="#a7f3d0" fill-opacity="0.85"/>
+  <text x="400" y="405" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="22" font-weight="700">STEM &amp; AI INNOVATION SHOWCASE</text>
+</svg>

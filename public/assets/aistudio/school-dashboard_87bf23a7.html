@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vidya Prime – School Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f2ff;--surface:#fff;--text:#1d1b3a;--muted:#6f6c8f;--line:#e6e3f7;
+  --purple:#6c5ce7;--green:#00b894;--orange:#ff9f43;--blue:#2e86de;--pink:#ff5e9c;--yellow:#f6c026;--teal:#12b5cb;
+  --shadow:0 10px 30px rgba(108,92,231,.12);
+  color-scheme:light;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#12111f;--surface:#1c1a30;--text:#f1efff;--muted:#a09dc4;--line:#2d2a4a;--shadow:0 10px 30px rgba(0,0,0,.4);color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#12111f;--surface:#1c1a30;--text:#f1efff;--muted:#a09dc4;--line:#2d2a4a;--shadow:0 10px 30px rgba(0,0,0,.4);color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--text);font-family:Poppins,system-ui,sans-serif;display:flex;min-height:100vh}
+aside{width:230px;background:var(--surface);border-right:1px solid var(--line);padding:24px 16px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:6px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;margin-bottom:18px;padding:0 8px}
+.logo i{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--purple),var(--pink));display:grid;place-items:center;font-style:normal;font-size:20px}
+.nav a{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;color:var(--muted);text-decoration:none;font-size:14px;font-weight:500;cursor:pointer}
+.nav a b{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:15px;background:color-mix(in srgb,var(--c) 18%,transparent)}
+.nav a.on{background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--text);font-weight:600}
+main{flex:1;padding:28px;max-width:1100px;margin:0 auto;width:100%;min-width:0}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:24px;flex-wrap:wrap}
+h1{font-size:26px;font-weight:700}
+header p{color:var(--muted);font-size:14px;margin-top:2px}
+.tools{display:flex;gap:10px;align-items:center}
+.btn{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:12px;padding:9px 14px;font:500 13px Poppins,sans-serif;cursor:pointer}
+.btn:focus-visible,.nav a:focus-visible{outline:2px solid var(--purple);outline-offset:2px}
+.avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--orange),var(--pink));display:grid;place-items:center;font-weight:600;color:#fff}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:20px}
+.stat{border-radius:22px;padding:20px;color:#fff;position:relative;overflow:hidden;background:linear-gradient(135deg,var(--a),var(--b));box-shadow:var(--shadow)}
+.stat::after{content:"";position:absolute;right:-30px;top:-30px;width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,.18)}
+.stat span{font-size:13px;opacity:.92}
+.stat strong{display:block;font-size:28px;font-weight:700;margin:6px 0 2px}
+.stat small{font-size:12px;opacity:.9}
+.grid{display:grid;grid-template-columns:2fr 1fr;gap:16px;margin-bottom:20px}
+.card{background:var(--surface);border-radius:22px;padding:22px;box-shadow:var(--shadow);border:1px solid var(--line)}
+.card h2{font-size:16px;font-weight:600;margin-bottom:4px}
+.card .sub{color:var(--muted);font-size:12.5px;margin-bottom:16px}
+.bars{display:flex;align-items:flex-end;gap:14px;height:180px;padding-top:10px}
+.bar{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;justify-content:flex-end;font-size:12px;color:var(--muted)}
+.bar i{width:100%;max-width:44px;border-radius:12px 12px 6px 6px;background:linear-gradient(180deg,var(--c),color-mix(in srgb,var(--c) 45%,transparent));height:var(--h)}
+.bar em{font-style:normal;color:var(--text);font-weight:600;font-size:12px}
+.donut{width:150px;height:150px;border-radius:50%;margin:6px auto 16px;background:conic-gradient(var(--green) 0 82%,var(--orange) 82% 100%);display:grid;place-items:center}
+.donut div{width:104px;height:104px;border-radius:50%;background:var(--surface);display:grid;place-items:center;text-align:center;font-weight:700;font-size:24px;line-height:1.1}
+.donut small{display:block;font-size:11px;font-weight:400;color:var(--muted)}
+.legend{display:flex;justify-content:center;gap:18px;font-size:12.5px;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.mods{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:20px}
+.mod{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:16px 10px;text-align:center;cursor:pointer;font-size:13px;font-weight:500;transition:transform .15s}
+.mod:hover{transform:translateY(-3px)}
+.mod b{display:grid;place-items:center;width:50px;height:50px;margin:0 auto 10px;border-radius:16px;font-size:24px;background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 55%,#fff))}
+.list{display:flex;flex-direction:column;gap:12px}
+.row{display:flex;gap:12px;align-items:center;font-size:13.5px}
+.row b{width:10px;height:38px;border-radius:6px;background:var(--c);flex:none}
+.row small{display:block;color:var(--muted);font-size:12px}
+.pill{margin-left:auto;font-size:11.5px;font-weight:600;padding:4px 10px;border-radius:20px;background:color-mix(in srgb,var(--c) 16%,transparent);color:var(--c);white-space:nowrap}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.bottom{display:none}
+@media (max-width:900px){
+  aside{display:none}
+  main{padding:18px 16px 96px}
+  .stats{grid-template-columns:1fr 1fr}
+  .grid,.two{grid-template-columns:1fr}
+  .mods{grid-template-columns:repeat(3,1fr)}
+  .bottom{display:flex;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);justify-content:space-around;padding:10px 6px;z-index:5}
+  .bottom a{display:grid;justify-items:center;font-size:11px;color:var(--muted);gap:2px;text-decoration:none}
+  .bottom a span{font-size:20px}
+  .bottom a.on{color:var(--purple);font-weight:600}
+}
+@media (prefers-reduced-motion:reduce){.mod{transition:none}}
+</style>
+</head>
+<body>
+<aside>
+  <div class="logo"><i>🎓</i>Vidya Prime</div>
+  <nav class="nav" style="display:flex;flex-direction:column;gap:4px">
+    <a class="on" style="--c:var(--purple)" tabindex="0"><b>🏠</b>Dashboard</a>
+    <a style="--c:var(--blue)" tabindex="0"><b>🧑‍🎓</b>Students</a>
+    <a style="--c:var(--green)" tabindex="0"><b>✅</b>Attendance</a>
+    <a style="--c:var(--orange)" tabindex="0"><b>💰</b>Fees</a>
+    <a style="--c:var(--purple)" tabindex="0"><b>📝</b>Exams</a>
+    <a style="--c:var(--pink)" tabindex="0"><b>📢</b>Notices</a>
+    <a style="--c:var(--yellow)" tabindex="0"><b>🚌</b>Transport</a>
+  </nav>
+</aside>
+
+<main>
+  <header>
+    <div>
+      <h1>Good morning, Principal 👋</h1>
+      <p>Friday, 4 December 2026 · Here’s how your school is doing today</p>
+    </div>
+    <div class="tools">
+      <button class="btn" id="theme" type="button">🌙 Dark mode</button>
+      <div class="avatar">P</div>
+    </div>
+  </header>
+
+  <section class="stats">
+    <div class="stat" style="--a:#6c5ce7;--b:#a29bfe"><span>Total students</span><strong>1,248</strong><small>+32 new admissions</small></div>
+    <div class="stat" style="--a:#00b894;--b:#55efc4"><span>Present today</span><strong>94.2%</strong><small>1,176 of 1,248</small></div>
+    <div class="stat" style="--a:#ff9f43;--b:#feca57"><span>Fees collected</span><strong>₹18.4 L</strong><small>This month</small></div>
+    <div class="stat" style="--a:#ff5e9c;--b:#fd79a8"><span>Pending fees</span><strong>₹3.2 L</strong><small>86 students</small></div>
+  </section>
+
+  <section class="grid">
+    <div class="card">
+      <h2>Weekly attendance</h2>
+      <p class="sub">Percentage of students present each day</p>
+      <div class="bars">
+        <div class="bar"><em>95%</em><i style="--h:88%;--c:#6c5ce7"></i>Mon</div>
+        <div class="bar"><em>93%</em><i style="--h:82%;--c:#2e86de"></i>Tue</div>
+        <div class="bar"><em>96%</em><i style="--h:92%;--c:#00b894"></i>Wed</div>
+        <div class="bar"><em>91%</em><i style="--h:74%;--c:#ff9f43"></i>Thu</div>
+        <div class="bar"><em>94%</em><i style="--h:85%;--c:#ff5e9c"></i>Fri</div>
+        <div class="bar"><em>89%</em><i style="--h:68%;--c:#12b5cb"></i>Sat</div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Fee collection</h2>
+      <p class="sub">December target</p>
+      <div class="donut"><div>82%<small>collected</small></div></div>
+      <div class="legend"><span><i style="background:var(--green)"></i>Paid</span><span><i style="background:var(--orange)"></i>Pending</span></div>
+    </div>
+  </section>
+
+  <section class="mods">
+    <div class="mod" style="--c:var(--blue)"><b>🧑‍🎓</b>Students</div>
+    <div class="mod" style="--c:var(--green)"><b>✅</b>Attendance</div>
+    <div class="mod" style="--c:var(--orange)"><b>💰</b>Fees</div>
+    <div class="mod" style="--c:var(--purple)"><b>📝</b>Exams</div>
+    <div class="mod" style="--c:var(--pink)"><b>📢</b>Notices</div>
+    <div class="mod" style="--c:var(--yellow)"><b>🚌</b>Transport</div>
+  </section>
+
+  <section class="two">
+    <div class="card">
+      <h2>Recent notices</h2>
+      <p class="sub">Sent to parents and teachers</p>
+      <div class="list">
+        <div class="row" style="--c:var(--pink)"><b></b><div>Annual Day rehearsal<small>All classes · Today</small></div><span class="pill">Event</span></div>
+        <div class="row" style="--c:var(--purple)"><b></b><div>Unit test timetable<small>Class 6 to 10 · Yesterday</small></div><span class="pill">Exam</span></div>
+        <div class="row" style="--c:var(--orange)"><b></b><div>Fee last date: 10 Dec<small>All parents · 2 days ago</small></div><span class="pill">Fees</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Top performers</h2>
+      <p class="sub">Class 10-A, latest unit test</p>
+      <div class="list">
+        <div class="row" style="--c:var(--yellow)"><b></b><div>Aarav Deshmukh<small>Roll no. 4</small></div><span class="pill">🥇 96%</span></div>
+        <div class="row" style="--c:var(--blue)"><b></b><div>Sanvi Patil<small>Roll no. 12</small></div><span class="pill">🥈 94%</span></div>
+        <div class="row" style="--c:var(--green)"><b></b><div>Rohan Jadhav<small>Roll no. 21</small></div><span class="pill">🥉 92%</span></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<nav class="bottom" aria-label="Main">
+  <a class="on" href="#home"><span>🏠</span>Home</a>
+  <a href="#attendance"><span>✅</span>Attendance</a>
+  <a href="#fees"><span>💰</span>Fees</a>
+  <a href="#exams"><span>📝</span>Exams</a>
+  <a href="#notices"><span>📢</span>Notices</a>
+</nav>
+
+<script>
+(function(){
+  var root=document.documentElement,btn=document.getElementById('theme');
+  function isDark(){
+    var t=root.getAttribute('data-theme');
+    if(t)return t==='dark';
+    return window.matchMedia('(prefers-color-scheme: dark)').matches;
+  }
+  function label(){btn.textContent=isDark()?'☀️ Light mode':'🌙 Dark mode';}
+  btn.addEventListener('click',function(){
+    root.setAttribute('data-theme',isDark()?'light':'dark');
+    label();
+  });
+  label();
+})();
+</script>
+</body>
+</html>

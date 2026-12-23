@@ -1,0 +1,457 @@
+{
+  "entities": {
+    "AdminGrant": {
+      "title": "AdminGrant",
+      "description": "Explicit Firestore admin authorization record keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "grantedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "grantedBy", "createdAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Role-based access profile for Admin, Principal, Teacher, Parent, and Student accounts (non-PII).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["admin", "principal", "teacher", "parent", "student"] },
+        "linkedStudentId": { "type": "string", "maxLength": 128 },
+        "linkedTeacherId": { "type": "string", "maxLength": 128 },
+        "authorizedStudentIds": { "type": "array", "description": "Up to 10 authorized child student IDs for parent accounts." },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "role", "linkedStudentId", "linkedTeacherId", "authorizedStudentIds", "active", "createdAt", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Isolated PII subcollection storing private contact details for a user.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 200 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "phone", "updatedAt"]
+    },
+    "Student": {
+      "title": "Student",
+      "description": "Enrolled student record including roll number, class, attendance metrics, bus assignment, and guardian contact.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentCode": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "rollNo": { "type": "integer" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "className": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "gender": { "type": "string", "enum": ["Male", "Female"] },
+        "guardianName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "guardianPhone": { "type": "string", "minLength": 4, "maxLength": 40 },
+        "busRouteId": { "type": "string", "maxLength": 128 },
+        "attendanceRate": { "type": "number" },
+        "todayAttendance": { "type": "string", "enum": ["Present", "Absent", "Late"] },
+        "admissionDate": { "type": "string", "maxLength": 32 },
+        "hasAccount": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "studentCode", "rollNo", "name", "className", "gender", "guardianName", "guardianPhone", "busRouteId", "attendanceRate", "todayAttendance", "admissionDate", "hasAccount", "createdAt", "updatedAt"]
+    },
+    "Teacher": {
+      "title": "Teacher",
+      "description": "Faculty member profile and campus availability status.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "employeeCode": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "department": { "type": "string", "enum": ["Science", "Mathematics", "Languages", "Humanities", "Computer Science"] },
+        "classTeacherOf": { "type": "string", "maxLength": 40 },
+        "qualification": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "experienceYears": { "type": "integer" },
+        "phone": { "type": "string", "maxLength": 40 },
+        "email": { "type": "string", "maxLength": 200 },
+        "classesPerWeek": { "type": "integer" },
+        "status": { "type": "string", "enum": ["On Campus", "In Class", "On Leave"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "employeeCode", "name", "subject", "department", "classTeacherOf", "qualification", "experienceYears", "phone", "email", "classesPerWeek", "status", "createdAt", "updatedAt"]
+    },
+    "FeeRecord": {
+      "title": "FeeRecord",
+      "description": "Student tuition and transport fee ledger record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "rollNo": { "type": "integer" },
+        "className": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "term": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "amount": { "type": "number" },
+        "dueDate": { "type": "string", "maxLength": 32 },
+        "paidDate": { "type": "string", "maxLength": 32 },
+        "receiptNo": { "type": "string", "maxLength": 64 },
+        "status": { "type": "string", "enum": ["Paid", "Pending", "Overdue"] },
+        "paymentMethod": { "type": "string", "enum": ["UPI", "Card", "NetBanking", "Cash", ""] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "studentId", "studentName", "rollNo", "className", "term", "amount", "dueDate", "paidDate", "receiptNo", "status", "paymentMethod", "createdAt", "updatedAt"]
+    },
+    "ExamScheduleItem": {
+      "title": "ExamScheduleItem",
+      "description": "Scheduled exam paper entry.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "examName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "classGroup": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "date": { "type": "string", "maxLength": 32 },
+        "timeSlot": { "type": "string", "maxLength": 64 },
+        "room": { "type": "string", "maxLength": 80 },
+        "maxMarks": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "examName", "classGroup", "subject", "date", "timeSlot", "room", "maxMarks", "createdAt"]
+    },
+    "StudentExamScore": {
+      "title": "StudentExamScore",
+      "description": "Student gradebook score record across core subjects.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "rollNo": { "type": "integer" },
+        "className": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "examName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "mathematics": { "type": "number" },
+        "science": { "type": "number" },
+        "english": { "type": "number" },
+        "socialStudies": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "studentId", "studentName", "rollNo", "className", "examName", "mathematics", "science", "english", "socialStudies", "updatedAt"]
+    },
+    "NoticeItem": {
+      "title": "NoticeItem",
+      "description": "School notice board circular.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "audience": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "dateLabel": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "category": { "type": "string", "enum": ["Event", "Exam", "Fees", "Holiday", "General"] },
+        "body": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "pinned": { "type": "boolean" },
+        "publishedBy": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "createdByUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "audience", "dateLabel", "category", "body", "pinned", "publishedBy", "createdByUid", "createdAt", "updatedAt"]
+    },
+    "TransportRoute": {
+      "title": "TransportRoute",
+      "description": "School bus route with driver, conductor, stops, and live GPS tracking state.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "code": { "type": "string", "minLength": 2, "maxLength": 32 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "busNumber": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "driverName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "driverPhone": { "type": "string", "maxLength": 40 },
+        "conductorName": { "type": "string", "maxLength": 120 },
+        "conductorPhone": { "type": "string", "maxLength": 40 },
+        "capacity": { "type": "integer" },
+        "assignedStudents": { "type": "integer" },
+        "status": { "type": "string", "enum": ["On Route", "At School", "Scheduled", "Delayed"] },
+        "departureTime": { "type": "string", "maxLength": 32 },
+        "etaSchool": { "type": "string", "maxLength": 32 },
+        "currentLat": { "type": "number" },
+        "currentLng": { "type": "number" },
+        "delayMinutes": { "type": "integer" },
+        "delayNote": { "type": "string", "maxLength": 300 },
+        "stops": { "type": "array", "description": "Up to 15 pickup/drop-off bus stop objects." },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "code", "name", "busNumber", "driverName", "driverPhone", "conductorName", "conductorPhone", "capacity", "assignedStudents", "status", "departureTime", "etaSchool", "currentLat", "currentLng", "delayMinutes", "delayNote", "stops", "updatedAt"]
+    },
+    "HolidayItem": {
+      "title": "HolidayItem",
+      "description": "Declared school holiday or emergency school closure.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "date": { "type": "string", "minLength": 10, "maxLength": 10 },
+        "endDate": { "type": "string", "maxLength": 10 },
+        "reason": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "description": { "type": "string", "minLength": 1, "maxLength": 1500 },
+        "isEmergency": { "type": "boolean" },
+        "targetAudience": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "declaredBy": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "declaredByUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "date", "endDate", "reason", "description", "isEmergency", "targetAudience", "declaredBy", "declaredByUid", "createdAt", "updatedAt"]
+    },
+    "GalleryMediaItem": {
+      "title": "GalleryMediaItem",
+      "description": "School photo and video gallery item with AI captions, event tags, and role-based download permissions.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "eventName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "eventCategory": { "type": "string", "enum": ["Annual Function", "Sports Day", "Celebration", "Classroom Activity", "General"] },
+        "className": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "eventDate": { "type": "string", "minLength": 10, "maxLength": 10 },
+        "mediaType": { "type": "string", "enum": ["image", "video"] },
+        "mediaUrl": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "caption": { "type": "string", "maxLength": 500 },
+        "aiDescription": { "type": "string", "maxLength": 1500 },
+        "isAiGenerated": { "type": "boolean" },
+        "allowParentView": { "type": "boolean" },
+        "allowStudentView": { "type": "boolean" },
+        "allowParentDownload": { "type": "boolean" },
+        "allowStudentDownload": { "type": "boolean" },
+        "uploadedBy": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "uploadedByUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "uploadedByRole": { "type": "string", "enum": ["admin", "principal", "teacher"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "eventName", "eventCategory", "className", "eventDate", "mediaType", "mediaUrl", "caption", "aiDescription", "isAiGenerated", "allowParentView", "allowStudentView", "allowParentDownload", "allowStudentDownload", "uploadedBy", "uploadedByUid", "uploadedByRole", "createdAt"]
+    },
+    "SchoolNotification": {
+      "title": "SchoolNotification",
+      "description": "Real-time notification for bus arrival/delay, holidays, and emergency closures.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "message": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "type": { "type": "string", "enum": ["bus_arrival", "bus_delay", "holiday", "emergency", "notice", "gallery"] },
+        "audienceScope": { "type": "string", "enum": ["all", "teachers", "parents", "students", "bus_route"] },
+        "busRouteId": { "type": "string", "maxLength": 128 },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "createdByUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "message", "type", "audienceScope", "busRouteId", "createdBy", "createdByUid", "createdAt"]
+    },
+    "HomeworkItem": {
+      "title": "HomeworkItem",
+      "description": "Class homework assignment referenced by teachers, students, parents, and the AI School Assistant.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "className": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "description": { "type": "string", "minLength": 1, "maxLength": 1500 },
+        "dueDate": { "type": "string", "minLength": 10, "maxLength": 10 },
+        "assignedBy": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "className", "subject", "title", "description", "dueDate", "assignedBy", "createdAt"]
+    },
+    "MetaSentinel": {
+      "title": "MetaSentinel",
+      "description": "Guarded initialization flag preventing duplicate demo seeding.",
+      "type": "object",
+      "properties": {
+        "seeded": { "type": "boolean" },
+        "seededBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "seededAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["seeded", "seededBy", "seededAt"]
+    },
+    "HomeSlide": {
+      "title": "HomeSlide",
+      "description": "Public hero slider banner item shown before login.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "subtitle": { "type": "string", "maxLength": 300 },
+        "ctaLabel": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "alt": { "type": "string", "maxLength": 200 },
+        "order": { "type": "integer" },
+        "hidden": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "subtitle", "ctaLabel", "imageUrl", "alt", "order", "hidden", "updatedAt"]
+    },
+    "SchoolFacility": {
+      "title": "SchoolFacility",
+      "description": "Campus facility card displayed on the public Vidya Prime home page.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "slug": { "type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "description": { "type": "string", "minLength": 1, "maxLength": 260 },
+        "icon": { "type": "string", "enum": ["monitor", "laptop", "flask", "book", "trophy", "bus", "shield", "droplets", "music", "sparkles"] },
+        "accent": { "type": "string", "enum": ["blue", "violet", "emerald", "amber", "sky", "pink", "coral", "teal", "indigo"] },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "order": { "type": "integer" },
+        "hidden": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "slug", "title", "description", "icon", "accent", "imageUrl", "order", "hidden", "updatedAt"]
+    },
+    "PublicGalleryPhoto": {
+      "title": "PublicGalleryPhoto",
+      "description": "Public campus photo gallery item with category filter.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "caption": { "type": "string", "maxLength": 300 },
+        "category": { "type": "string", "enum": ["Classroom", "Sports", "Events", "Labs"] },
+        "imageUrl": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "order": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "caption", "category", "imageUrl", "order", "updatedAt"]
+    },
+    "SiteSettings": {
+      "title": "SiteSettings",
+      "description": "Public school home page copy, contact details, and initialization flags.",
+      "type": "object",
+      "properties": {
+        "schoolName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "tagline": { "type": "string", "maxLength": 160 },
+        "aboutHeading": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "aboutBody": { "type": "string", "minLength": 1, "maxLength": 1500 },
+        "principalQuote": { "type": "string", "maxLength": 500 },
+        "principalName": { "type": "string", "maxLength": 120 },
+        "address": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "phone": { "type": "string", "minLength": 4, "maxLength": 40 },
+        "email": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "officeHours": { "type": "string", "maxLength": 120 },
+        "slidesInitialized": { "type": "boolean" },
+        "facilitiesInitialized": { "type": "boolean" },
+        "galleryInitialized": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["schoolName", "tagline", "aboutHeading", "aboutBody", "principalQuote", "principalName", "address", "phone", "email", "officeHours", "slidesInitialized", "facilitiesInitialized", "galleryInitialized", "updatedAt"]
+    },
+    "AdmissionEnquiry": {
+      "title": "AdmissionEnquiry",
+      "description": "Public admission enquiry submitted from the home page (PII protected for Admin/Principal).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "parentName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "studentName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "classApplying": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "phone": { "type": "string", "minLength": 6, "maxLength": 24 },
+        "email": { "type": "string", "maxLength": 160 },
+        "message": { "type": "string", "maxLength": 1000 },
+        "status": { "type": "string", "enum": ["New", "Contacted", "Scheduled", "Closed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "parentName", "studentName", "classApplying", "phone", "email", "message", "status", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminGrant" },
+      "description": "Admin authorization registry."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User role profiles and authorized student/child links."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Isolated private PII for user accounts."
+    },
+    "/students/{studentId}": {
+      "schema": { "$ref": "#/entities/Student" },
+      "description": "Student roster and bus/attendance assignments."
+    },
+    "/teachers/{teacherId}": {
+      "schema": { "$ref": "#/entities/Teacher" },
+      "description": "Faculty directory and availability."
+    },
+    "/feeRecords/{feeId}": {
+      "schema": { "$ref": "#/entities/FeeRecord" },
+      "description": "Student fee collection records."
+    },
+    "/examSchedule/{examId}": {
+      "schema": { "$ref": "#/entities/ExamScheduleItem" },
+      "description": "School exam timetable papers."
+    },
+    "/examScores/{scoreId}": {
+      "schema": { "$ref": "#/entities/StudentExamScore" },
+      "description": "Student exam marks and rankings."
+    },
+    "/notices/{noticeId}": {
+      "schema": { "$ref": "#/entities/NoticeItem" },
+      "description": "Official school notice board circulars."
+    },
+    "/buses/{routeId}": {
+      "schema": { "$ref": "#/entities/TransportRoute" },
+      "description": "School bus routes, drivers, conductors, stops, and live GPS location."
+    },
+    "/holidays/{holidayId}": {
+      "schema": { "$ref": "#/entities/HolidayItem" },
+      "description": "Declared school holidays and emergency closure announcements."
+    },
+    "/galleryMedia/{mediaId}": {
+      "schema": { "$ref": "#/entities/GalleryMediaItem" },
+      "description": "AI-enhanced school photo and video gallery metadata and permissions."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/SchoolNotification" },
+      "description": "Instant notifications for bus delays, arrival, holidays, and closures."
+    },
+    "/homework/{homeworkId}": {
+      "schema": { "$ref": "#/entities/HomeworkItem" },
+      "description": "Class homework assignments."
+    },
+    "/meta/{docId}": {
+      "schema": { "$ref": "#/entities/MetaSentinel" },
+      "description": "System metadata including one-time seed sentinel."
+    },
+    "/homeSlides/{slideId}": {
+      "schema": { "$ref": "#/entities/HomeSlide" },
+      "description": "Public hero slider photos and headings."
+    },
+    "/schoolFacilities/{facilityId}": {
+      "schema": { "$ref": "#/entities/SchoolFacility" },
+      "description": "Public school facilities showcase cards."
+    },
+    "/publicGallery/{photoId}": {
+      "schema": { "$ref": "#/entities/PublicGalleryPhoto" },
+      "description": "Public photo gallery items with category filtering."
+    },
+    "/siteSettings/{docId}": {
+      "schema": { "$ref": "#/entities/SiteSettings" },
+      "description": "Public website about copy, contact details, and initialization flags."
+    },
+    "/admissionEnquiries/{enquiryId}": {
+      "schema": { "$ref": "#/entities/AdmissionEnquiry" },
+      "description": "Submitted admission enquiries (PII restricted to Admin/Principal)."
+    }
+  }
+}
